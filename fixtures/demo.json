@@ -1,0 +1,250 @@
+[
+  {
+    "action": "stage-pedal-supply",
+    "data": {
+      "revision": "feed-a",
+      "records": [
+        {
+          "id": "platform-12",
+          "kind": "pedal",
+          "depot": "canal",
+          "quality": 4,
+          "examined_at": 1796592800,
+          "usable_until": 1796686400,
+          "interface": {
+            "socket": "deck-m"
+          },
+          "width_mm": 103,
+          "force_class": 3,
+          "count": 2,
+          "side": "both"
+        },
+        {
+          "id": "clip-pair",
+          "kind": "strap",
+          "depot": "canal",
+          "quality": 4,
+          "examined_at": 1796592800,
+          "usable_until": 1796686400,
+          "interface": {
+            "socket": "deck-m"
+          },
+          "width_mm": 100,
+          "force_class": 3,
+          "count": 2,
+          "side": "both"
+        },
+        {
+          "id": "bridge-9",
+          "kind": "adapter",
+          "depot": "canal",
+          "quality": 4,
+          "examined_at": 1796592800,
+          "usable_until": 1796686400,
+          "interface": {
+            "crank": "square9",
+            "socket": "deck-m"
+          },
+          "width_mm": 112,
+          "force_class": 3,
+          "count": 2,
+          "side": "both"
+        },
+        {
+          "id": "north-pair",
+          "kind": "strap",
+          "depot": "north",
+          "quality": 4,
+          "examined_at": 1796592800,
+          "usable_until": 1796686400,
+          "interface": {
+            "socket": "deck-m"
+          },
+          "width_mm": 100,
+          "force_class": 3,
+          "count": 2,
+          "side": "both"
+        },
+        {
+          "id": "mangled-item",
+          "kind": "strap",
+          "depot": "canal",
+          "quality": 4,
+          "examined_at": 1796592800,
+          "usable_until": 1796686400,
+          "interface": {
+            "socket": "deck-m"
+          },
+          "width_mm": 12,
+          "force_class": 3,
+          "count": 2,
+          "side": "both"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 4,
+      "quarantined": 1
+    }
+  },
+  {
+    "action": "open-pedal-supply",
+    "data": {
+      "revision": "feed-a",
+      "expected_epoch": 0
+    },
+    "expect": {
+      "epoch": 1,
+      "revision": "feed-a"
+    }
+  },
+  {
+    "action": "inspect-depot-interfaces",
+    "data": {
+      "depot": "canal",
+      "crank": "square9"
+    },
+    "expect": {
+      "epoch": 1
+    }
+  },
+  {
+    "action": "recommend-pedal-kit",
+    "data": {
+      "offer_id": "offerA",
+      "as_of": 1796600000,
+      "start_at": 1796600600,
+      "end_at": 1796614400,
+      "crank": "square9",
+      "shoe_width_mm": 91,
+      "force_class": 2,
+      "depots": [
+        "canal"
+      ],
+      "prefer_depot": "canal"
+    },
+    "expect": {
+      "status": "offered",
+      "epoch": 1,
+      "watermark": 0
+    }
+  },
+  {
+    "action": "reserve-pedal-kit",
+    "data": {
+      "commitment_id": "decisionA",
+      "offer_id": "offerA",
+      "option_id": "platform-12+clip-pair+bridge-9",
+      "as_of": 1796600010
+    },
+    "expect": {
+      "active": true,
+      "commitment_id": "decisionA",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "post-stock-quarantine",
+    "data": {
+      "target": "clip-pair",
+      "sequence": 1,
+      "disposition": "blocked",
+      "reason": "归还盒内的织带出现张力异常，整对停借",
+      "noticed_at": 1796600015,
+      "start_at": 1796600600,
+      "end_at": 1796614400
+    },
+    "expect": {
+      "watermark": 1
+    }
+  },
+  {
+    "action": "inspect-pedal-reservation",
+    "data": {
+      "commitment_id": "decisionA",
+      "as_of": 1796600020
+    },
+    "expect": {
+      "review_required": true,
+      "impediments": [
+        "clip-pair"
+      ]
+    }
+  },
+  {
+    "action": "reserve-pedal-kit",
+    "data": {
+      "commitment_id": "late-issue",
+      "offer_id": "offerA",
+      "option_id": "platform-12+clip-pair+bridge-9",
+      "as_of": 1796600021
+    },
+    "error": 409
+  },
+  {
+    "action": "recommend-pedal-kit",
+    "data": {
+      "offer_id": "no-match",
+      "as_of": 1796600022,
+      "start_at": 1796600600,
+      "end_at": 1796614400,
+      "crank": "square9",
+      "shoe_width_mm": 91,
+      "force_class": 2,
+      "depots": [
+        "canal"
+      ],
+      "prefer_depot": "canal"
+    },
+    "expect": {
+      "status": "no_match",
+      "watermark": 1
+    }
+  },
+  {
+    "action": "release-pedal-reservation",
+    "data": {
+      "commitment_id": "decisionA",
+      "as_of": 1796600023,
+      "reason": "改走人工核实流程"
+    },
+    "expect": {
+      "active": false
+    }
+  },
+  {
+    "action": "post-stock-quarantine",
+    "data": {
+      "target": "clip-pair",
+      "sequence": 2,
+      "disposition": "clear",
+      "reason": "完成织带检查并复核可用范围",
+      "noticed_at": 1796600024,
+      "start_at": 1796600600,
+      "end_at": 1796614400
+    },
+    "expect": {
+      "watermark": 2
+    }
+  },
+  {
+    "action": "recommend-pedal-kit",
+    "data": {
+      "offer_id": "offerB",
+      "as_of": 1796600025,
+      "start_at": 1796600600,
+      "end_at": 1796614400,
+      "crank": "square9",
+      "shoe_width_mm": 91,
+      "force_class": 2,
+      "depots": [
+        "canal"
+      ],
+      "prefer_depot": "canal"
+    },
+    "expect": {
+      "status": "offered",
+      "watermark": 2
+    }
+  }
+]

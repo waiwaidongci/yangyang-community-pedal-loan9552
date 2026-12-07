@@ -1,0 +1,137 @@
+@base = http://127.0.0.1:19706
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-pedal-supply
+Content-Type: application/json
+
+{
+  "revision": "feed-a",
+  "records": [
+    {
+      "id": "platform-12",
+      "kind": "pedal",
+      "depot": "canal",
+      "quality": 4,
+      "examined_at": 1796592800,
+      "usable_until": 1796686400,
+      "interface": {
+        "socket": "deck-m"
+      },
+      "width_mm": 103,
+      "force_class": 3,
+      "count": 2,
+      "side": "both"
+    },
+    {
+      "id": "clip-pair",
+      "kind": "strap",
+      "depot": "canal",
+      "quality": 4,
+      "examined_at": 1796592800,
+      "usable_until": 1796686400,
+      "interface": {
+        "socket": "deck-m"
+      },
+      "width_mm": 100,
+      "force_class": 3,
+      "count": 2,
+      "side": "both"
+    },
+    {
+      "id": "bridge-9",
+      "kind": "adapter",
+      "depot": "canal",
+      "quality": 4,
+      "examined_at": 1796592800,
+      "usable_until": 1796686400,
+      "interface": {
+        "crank": "square9",
+        "socket": "deck-m"
+      },
+      "width_mm": 112,
+      "force_class": 3,
+      "count": 2,
+      "side": "both"
+    },
+    {
+      "id": "north-pair",
+      "kind": "strap",
+      "depot": "north",
+      "quality": 4,
+      "examined_at": 1796592800,
+      "usable_until": 1796686400,
+      "interface": {
+        "socket": "deck-m"
+      },
+      "width_mm": 100,
+      "force_class": 3,
+      "count": 2,
+      "side": "both"
+    },
+    {
+      "id": "mangled-item",
+      "kind": "strap",
+      "depot": "canal",
+      "quality": 4,
+      "examined_at": 1796592800,
+      "usable_until": 1796686400,
+      "interface": {
+        "socket": "deck-m"
+      },
+      "width_mm": 12,
+      "force_class": 3,
+      "count": 2,
+      "side": "both"
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/open-pedal-supply
+Content-Type: application/json
+
+{
+  "revision": "feed-a",
+  "expected_epoch": 0
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/inspect-depot-interfaces
+Content-Type: application/json
+
+{
+  "depot": "canal",
+  "crank": "square9"
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/recommend-pedal-kit
+Content-Type: application/json
+
+{
+  "offer_id": "offerA",
+  "as_of": 1796600000,
+  "start_at": 1796600600,
+  "end_at": 1796614400,
+  "crank": "square9",
+  "shoe_width_mm": 91,
+  "force_class": 2,
+  "depots": [
+    "canal"
+  ],
+  "prefer_depot": "canal"
+}
